@@ -1,0 +1,49 @@
+name: PixelSurvivor Nightly
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  nightly-test:
+    name: 夜间全量测试 + 性能分析
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 运行夜间全量测试
+        run: npm run test:nightly
+
+      - name: 生产构建
+        run: npm run build
+
+      - name: 检查构建产物大小
+        run: |
+          echo "=== 构建产物分析 ==="
+          du -sh dist/
+          ls -lh dist/assets/
+
+      - name: 上传测试报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-test-report
+          path: |
+            coverage/
+            dist/
+        if: always()
+
+      - name: 发送通知
+        run: |
+          echo "夜间测试完成，请查看报告"

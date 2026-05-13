@@ -1,0 +1,30 @@
+{
+  "name": "pixel-survivor",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:smoke": "vitest run tests/smoke/",
+    "test:unit": "vitest run tests/unit/",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:nightly": "vitest run --coverage --reporter=json --reporter=verbose"
+  },
+  "dependencies": {
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "@vitest/coverage-v8": "^4.1.5",
+    "@vue/test-utils": "^2.4.10",
+    "happy-dom": "^20.9.0",
+    "typescript": "^5.2.2",
+    "vite": "^5.2.0",
+    "vitest": "^4.1.5",
+    "vue-tsc": "^2.0.6"
+  }
+}
